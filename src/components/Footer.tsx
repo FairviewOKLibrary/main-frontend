@@ -1,26 +1,2 @@
-'use client';
-import { useEffect, useState } from 'react';
-import Image from 'next/image';
-import ThemeChange from '@components/themeChange';
-import logo from '@assets/cityoffairview.png';
-import { Container } from 'react-bootstrap';
-import style from '@styles/footer.module.scss';
-
-const Footer = () => {
-
-    useEffect(() => {
-
-
-    }, []);
-    return (
-        <div className={style.footer}>
-            <Container>
-                Footer
-            </Container>
-        </div>
-    )
-}
-
-export default Footer;
-
-// Local business sites 
+import { catalogUrl } from '../lib/links';
+export default function Footer(){return <footer className="site-footer"><div className="wrap footer-inner"><div><strong>Fairview City Library</strong><p>Fairview, Oklahoma</p></div><div><a href={catalogUrl}>Library catalog</a><a href="/obituaries">Obituary collection</a><a href="https://www.facebook.com/fairviewoklibrary/">Facebook</a><a href="/admin">Staff sign in</a></div></div></footer>}

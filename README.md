@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fairview City Library — main website + CMS (phase 1)
 
-## Getting Started
+Next.js App Router, SCSS, existing library assets. The site has an orange (#ff671f) and charcoal theme, responsive navigation, hero, quick links, news and mini obituary search. The catalog link is preserved exactly as supplied; this project does not change its hosting or DNS.
 
-First, run the development server:
+## Local development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Use Node 22 (or a compatible newer version), `npm ci`, then `npm run dev`. Copy `.env.example` to `.env.local`, replace the sample values, set `CMS_DATA_DIR=./cms-data` for local use. `CMS_PUBLIC_ORIGIN=http://localhost:3000`. Create a strong unique CMS password (minimum 12 characters) and independent secret (minimum 32 characters, e.g. `openssl rand -hex 32`). Never commit secrets. `npm run build` and `npm start` for production. Admin is `/admin`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Coolify (existing main frontend resource)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Back up current source, environment and data. Deploy this archive as the existing main frontend project; do not change catalog/tunnel routes. Use the existing build configuration for Next.js (Node 22, npm ci, npm run build, npm start). The exposed port is the actual Next.js listening port, normally 3000. Production login requires HTTPS.
+2. Set server runtime env vars from `.env.example`; set `CMS_PUBLIC_ORIGIN` to the exact public main site origin, e.g. `https://example.org` (no path). Set `OBITUARY_API_URL` to a reachable Express origin; if services run in different containers, localhost is not correct. Use a service hostname on a shared network or a reachable API URL. `OBITUARY_SITE_URL` is the public full obituary frontend origin. The main site's `/api/obituaries` forwards read-only search requests to the existing `/obituary/search` contract.
+3. **Before creating content**, configure a persistent volume in Coolify at `/app/cms-data` (or set `CMS_DATA_DIR` to your chosen absolute mount path). Confirm the app user can write to it. Back up this whole directory (`content.json` + `media/`). Never mount over the application source or share this data with the obituary database. Keep one app replica; the JSON store is a simple single-process MVP, not suitable for multiple writers/replicas. Run only one production Node instance with the same directory. A restart/redeploy without persistent storage loses data.
+4. Open the public `/admin` over HTTPS. Sign in. Create a draft page; set slug, add blocks, preview, publish and optionally show in navigation. Create a post to populate public `/blog` and homepage news. Upload images in Media or in an editor, then select them in image blocks. Image uploads are publicly accessible immediately; do not upload sensitive files. Delete is permanent; images referenced by an entry cannot be deleted. Saving as draft unpublishes an entry (there is no separate published revision).
+5. Homepage: create a page with slug `home` and publish it to override hero title/intro and insert blocks. Built-in hero photo/quick links/archive and footer stay fixed. Existing unfinished menu placeholders are not pre-published; create pages with slugs `about`, `contact`, `library-board`, `join-fol`, `book-club`, `public-sites`, `faq`, `ebooks` as needed. Navigation includes only published opted-in CMS pages plus fixed Home, Obituaries, News and Catalog.
+6. Smoke test: homepage, catalog link (external), `/obituaries`, main mini search, full archive links, admin login, drafts inaccessible publicly, publish/update, image upload, restart and confirm persistence. Try requests unauthenticated to `/api/cms/content` (401) and cross-origin writes (403). Test mobile layout and accessibility. If using Cloudflare caching rules, bypass cache for `/admin*` and `/api/cms/*`, and don't cache CMS public HTML if instant updates are desired.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scope / security
 
-## Learn More
+Single staff password + signed 8-hour HTTP-only cookie, same-origin mutations, basic in-process login throttling, server-side validation and atomic JSON replacement. No default credentials. Recommend Cloudflare Access or another staff-only protection for `/admin` and `/api/cms/*` before exposing the CMS publicly. No multi-user roles, password recovery, audit trail, revisions, concurrent editor conflict management, drag-and-drop canvas, scheduled publishing, rich-text HTML or image resizing yet. Content is rendered as escaped text and limited structured blocks, not arbitrary HTML. Media file types are checked by signature (not full decoding); size limited to 5 MB. Use production proxy body-size limits and backups. Sign-out clears browser cookie, not a server-side session revocation; rotate session secret to invalidate all sessions. This is a foundation rather than full Vvveb replacement.
 
-To learn more about Next.js, take a look at the following resources:
+The supplied `/api/proxy` had undefined variables and would block compilation; it is now a retired 410 route, not an open proxy. The obituary integration is read-only. No Express backend source was supplied. Dependency versions/lockfiles are preserved as received; run installation/build on your host and validate before switching the live site.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Storage smoke test after installing dependencies: `node tests/cms-storage.cjs`. It runs against a temporary directory and does not touch production data. At delivery, a dependency-free syntax transpilation and isolated storage smoke tests passed; Next.js installation/build and browser integration testing were blocked by registry DNS/network access in the editing environment.
