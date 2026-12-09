@@ -9,14 +9,6 @@ export function obitsUrl(value = process.env.OBITUARY_SITE_URL || ''): string {
   return defaultObitsUrl;
 }
 
-// Public URL only: never point visitors at the protected scoring dashboard.
-export function raceResultsUrl(value = process.env.RACE_RESULTS_URL || ''): string | null {
-  try {
-    const url = new URL(value.trim());
-    if (url.protocol !== 'https:' || url.username || url.password ||
-        url.pathname.replace(/\/+$/, '') !== '/results' || url.search || url.hash) return null;
-    url.pathname = '/results';
-    return url.href;
-  } catch { return null; }
-}
-export function raceResultsHref() { return raceResultsUrl() || '/race-results'; }
+// Always link directly to the public RaceScorer results, never the admin dashboard.
+export const raceResultsUrl = 'https://racer.fairviewoklibrary.org/results';
+export function raceResultsHref() { return raceResultsUrl; }
