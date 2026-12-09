@@ -1,2 +1,2 @@
-import { catalogUrl } from '../lib/links';
-export default function Footer(){return <footer className="site-footer"><div className="wrap footer-inner"><div><strong>Fairview City Library</strong><p>Fairview, Oklahoma</p></div><div><a href={catalogUrl}>Library catalog</a><a href="/obituaries">Obituary collection</a><a href="https://www.facebook.com/fairviewoklibrary/">Facebook</a><a href="/admin">Staff sign in</a></div></div></footer>}
+import { catalogUrl, raceResultsHref } from '../lib/links';
+export default function Footer(){return <footer className="site-footer"><div className="wrap footer-inner"><div><strong>Fairview City Library</strong><p>Fairview, Oklahoma</p></div><div><a href={catalogUrl}>Library catalog</a><a href="/obituaries">Obituary collection</a><a href={raceResultsHref()}>Race Results</a><a href="https://www.facebook.com/fairviewoklibrary/">Facebook</a><a href="/admin">Staff sign in</a></div></div></footer>}

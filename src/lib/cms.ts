@@ -8,7 +8,7 @@ const file = () => path.join(root(), 'content.json');
 export function readStore(): Store { try { return JSON.parse(fs.readFileSync(file(), 'utf8')); } catch(e) { if ((e as NodeJS.ErrnoException).code === 'ENOENT') return {entries:[],media:[]}; throw e; } }
 export function writeStore(data: Store) { fs.mkdirSync(root(), {recursive:true,mode:0o700}); const tmp = `${file()}.${randomUUID()}.tmp`; try { fs.writeFileSync(tmp, JSON.stringify(data,null,2), {mode:0o600}); fs.renameSync(tmp,file()); } finally { if(fs.existsSync(tmp)) fs.unlinkSync(tmp); } }
 export function published(kind: Entry['kind']) { return readStore().entries.filter(e=>e.kind===kind && e.status==='published').sort((a,b)=>(b.publishedAt||b.updated).localeCompare(a.publishedAt||a.updated)); }
-const reserved = new Set(['admin','api','blog','obituaries','_next','public','favicon','robots','sitemap']);
+const reserved = new Set(['admin','api','blog','obituaries','race-results','_next','public','favicon','robots','sitemap']);
 function str(v: unknown, max: number) { if(typeof v!=='string'||v.length>max) throw Error('Invalid or excessively long text.'); return v.trim(); }
 export function saveEntry(raw: unknown): Entry { if(!raw || typeof raw!=='object') throw Error('Invalid entry.'); const v=raw as Partial<Entry>; const data=readStore(); const old=v.id?data.entries.find(e=>e.id===v.id):undefined; if(v.id&&!old) throw Error('Entry not found.');
  const title=str(v.title,160), slug=str(v.slug,100), summary=str(v.summary,500); if(!title||!(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))) throw Error('Title and lowercase URL slug are required.');

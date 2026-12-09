@@ -1,4 +1,15 @@
-'use client';
-import { useState } from 'react';
-type RecordItem={id:string;person:string;birth?:string;death?:string};
-export default function MiniObits({fullUrl}:{fullUrl:string}){const [q,setQ]=useState(''),[items,setItems]=useState<RecordItem[]>([]),[status,setStatus]=useState(''),[busy,setBusy]=useState(false);return <div className="mini-obits"><form onSubmit={async e=>{e.preventDefault();if(!q.trim())return;setBusy(true);setItems([]);setStatus('Searching…');try{const res=await fetch('/api/obituaries?'+new URLSearchParams({q:q.trim(),limit:'4',offset:'0',source:'all'}));const data=await res.json();if(!res.ok||!Array.isArray(data.results))throw Error();setItems(data.results);setStatus(data.results.length?`Showing ${data.results.length} matching records.`:'No matching records.');}catch{setStatus('The collection is temporarily unavailable.');}finally{setBusy(false);}}}><label htmlFor="obit-q">Search by name or keyword</label><div className="search-row"><input id="obit-q" value={q} onChange={e=>setQ(e.target.value)} required maxLength={200} placeholder="Enter a name"/><button className="action" disabled={busy}>Search</button></div></form><p role="status">{status}</p>{items.length>0&&<ul className="mini-results">{items.map(r=><li key={r.id}>{fullUrl?<a href={`${fullUrl}/obituary/${encodeURIComponent(r.id)}`}>{r.person}</a>:<strong>{r.person}</strong>}<small>{[r.birth,r.death].filter(Boolean).join(' – ')}</small></li>)}</ul>}{fullUrl?<a className="text-link" href={`${fullUrl}/?${new URLSearchParams(q.trim()?{q:q.trim()}: {})}#search`}>Open full obituary collection →</a>:<p className="muted">Full archive link is awaiting configuration.</p>}</div>}
+export default function MiniObits({fullUrl}:{fullUrl:string}) {
+  const destination = new URL(fullUrl);
+  destination.hash = 'search';
+  return <div className="mini-obits">
+    <form action={destination.href} method="get" role="search" aria-label="Obituary collection">
+      <label htmlFor="obit-q">Search by name or keyword</label>
+      <div className="search-row">
+        <input id="obit-q" name="q" type="search" required maxLength={120} placeholder="Enter a name or keyword"/>
+        <button className="action" type="submit">Search</button>
+      </div>
+    </form>
+    <p className="muted">Search results open in the library’s obituary collection.</p>
+    <a className="text-link" href={destination.href}>Open full obituary collection →</a>
+  </div>;
+}
