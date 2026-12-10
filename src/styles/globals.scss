@@ -67,3 +67,10 @@
 @media (max-width: 800px) {
   .mobile-nav:not([open]) .nav-links { display: none; }
 }
+
+.staff-card img {width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff6ef;border-radius:8px;}
+.staff-bio {white-space:pre-wrap;overflow-wrap:anywhere;}
+.archive-list {display:grid;gap:1rem;margin:1.5rem 0;}
+.local-information section {margin:2rem 0;}
+.local-alerts {border-left:5px solid #ff671f;padding:1rem;background:#fff6ef;color:#242321;}
+.alert-card {border-left:4px solid #a83a00;margin:1rem 0;}

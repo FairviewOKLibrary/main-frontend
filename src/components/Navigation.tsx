@@ -4,13 +4,16 @@ import { published } from '../lib/cms';
 import { entryUrl } from '../lib/cms-types';
 import { catalogUrl, raceResultsHref } from '../lib/links';
 
-export default function Navigation() {
-  const pages = published('page').filter(e => e.nav);
+export default async function Navigation() {
+  const pages = (await published('page').catch(()=>[])).filter(e => e.nav);
   const links = [
     { href: '/', label: 'Home' },
     { href: 'https://obits.fairviewoklibrary.org', label: 'Obituaries' },
     { href: raceResultsHref(), label: 'Race Results' },
     { href: '/blog', label: 'News & Updates' },
+    { href: '/meet-the-staff', label: 'Meet the Staff' },
+    { href: '/digital-archive', label: 'Digital Archive' },
+    { href: '/local-information', label: 'Local Information' },
     ...pages.map(e => ({ href: entryUrl(e), label: e.title })),
     { href: catalogUrl, label: 'Catalog ↗' },
   ];
