@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import logo from '../assets/cityoffairview.png';
+import logo from '../assets/fairview-logo.webp';
 import { published } from '../lib/cms';
 import { entryUrl } from '../lib/cms-types';
 import { catalogUrl, raceResultsHref } from '../lib/links';
@@ -25,10 +25,10 @@ export default async function Navigation() {
       <a className="skip" href="#main">Skip to content</a>
       <div className="utility"><div className="wrap utility-inner">
         <span>Fairview, Oklahoma</span>
-        <div><a href="https://www.facebook.com/fairviewoklibrary/">Facebook</a><a href={catalogUrl}>Library catalog ↗</a></div>
+        <div><a href="https://www.facebook.com/fairviewoklibrary/">Facebook</a><a href={catalogUrl}>Library catalog ↗</a><a href="/account">My account</a></div>
       </div></div>
       <div className="wrap brand-row">
-        <a className="brand" href="/"><Image src={logo} width={65} height={65} alt="" /><span><strong>Fairview City Library</strong><small>Discover. Connect. Learn.</small></span></a>
+        <a className="brand" href="/"><Image src={logo} width={180} height={135} alt="Fairview City Library" /><span className="brand-tagline"><small>Discover. Connect. Learn.</small></span></a>
         <a className="action catalog-action" href={catalogUrl}>Search the catalog ↗</a>
       </div>
       <nav aria-label="Main navigation" className="nav-band">

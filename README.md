@@ -1,6 +1,19 @@
+# Upgrade 2.2 — accounts, new logo and digital archive reader
+
+Deploy with the matching `fairview_library_backend_v2_2.zip` (backend first). Preserve the existing server-side `LIBRARY_API_URL`, `LIBRARY_API_KEY`, obituary variables and all existing content. The frontend has no persistent CMS volume; the backend retains `/app/cms-data`.
+
+- New Fairview logo in the shared navigation, responsive sizing.
+- `/account`: individual sign-in, password change, sign-out, staff CMS link when permitted. Accounts are created by staff; no public registration or email reset yet.
+- `/admin`: username/password login and role-aware navigation. Accounts tab for admins/super admins; archive upload category checkboxes, reusable custom labels and optional year. Existing draft/review/publish process remains.
+- `/digital-archive`: collection search with category/year filters and paginated results; matching page links open `/digital-archive/:id` at the exact page. Built-in reader displays Poppler page images, with zoom, page controls, in-document text search, OCR text and downloadable whole/current/selected pages. No external viewer or PDF.js dependency is required. Text is selectable in the OCR text panel, not on the page image itself.
+
+Test in staging: `npm ci`, `npm run build`, `npm run lint`, `node --test tests/*.cjs`; verify all roles, logo on mobile and desktop, OCR upload/publish, old PDF search, page reader and selected-page download. The package registry could not be reached during preparation, so a complete typecheck, build and browser smoke test were not possible. Existing package-lock.json is unchanged; no new frontend npm dependencies were introduced.
+
+---
+
 # Fairview City Library — frontend, Express CMS integration
 
-This is the updated Next.js 16 frontend. Deploy with the separate `fairview_library_backend_v2_1.zip` project. The existing orange theme, obituary links, catalog URL and direct RaceScorer results links are unchanged. Old CMS local storage and authentication have been moved to the backend. Do not deploy this frontend without a reachable backend.
+This is the updated Next.js 16 frontend. Deploy with the separate `fairview_library_backend_v2_2.zip` project. The existing orange theme, obituary links, catalog URL and direct RaceScorer results links are unchanged. Old CMS local storage and authentication have been moved to the backend. Do not deploy this frontend without a reachable backend.
 
 ## Configure and run
 
@@ -24,4 +37,4 @@ The original race-results-link test remains (`node tests/race-results-link.cjs` 
 
 ## Visual builder 2.1
 
-Use Pages or Blog in `/admin`, then create or open an entry. Add blocks from the palette, select a block to edit its settings, and drag blocks between drop zones or use the arrow buttons. Use Desktop/Mobile and Preview to inspect the content. The canvas is a content-area preview, not a complete website header/footer editor. Live widgets show placeholders in the editor and fetch public data on the published page. Widgets include forecasts, severe weather, earthquakes, staff, archive search, obituary search, race results, news and catalog links. Race results require the existing public RaceScorer endpoint to allow cross-origin GET requests. The main site navigation, hero image and footer remain built-in. Deploy backend 2.1 first; keep the existing MySQL database and backend volume. Run `node --test tests/*.cjs` after installing dependencies.
+Use Pages or Blog in `/admin`, then create or open an entry. Add blocks from the palette, select a block to edit its settings, and drag blocks between drop zones or use the arrow buttons. Use Desktop/Mobile and Preview to inspect the content. The canvas is a content-area preview, not a complete website header/footer editor. Live widgets show placeholders in the editor and fetch public data on the published page. Widgets include forecasts, severe weather, earthquakes, staff, archive search, obituary search, race results, news and catalog links. Race results require the existing public RaceScorer endpoint to allow cross-origin GET requests. The main site navigation, hero image and footer remain built-in. Deploy backend 2.2 first; keep the existing MySQL database and backend volume. Run `node --test tests/*.cjs` after installing dependencies.
