@@ -6,7 +6,7 @@ export type Store = { entries: Entry[]; media: Media[]; staff?: Staff[]; documen
 export const entryUrl = (e: Entry) => e.kind === 'post' ? `/blog/${e.slug}` : e.slug === 'home' ? '/' : `/${e.slug}`;
 export function safeLink(value: string) { return /^\/(?![\\/])[^\\\s]*$/.test(value) || /^https?:\/\/[^\s\\]+$/i.test(value); }
 export type Staff = {id:string; name:string; role:string; bio:string; photo:string; order:number; status:'draft'|'published'};
-export type ArchiveDoc = {id:string; title:string; description:string; status:'draft'|'published'; ocr:'queued'|'processing'|'ready'|'failed'; created:string; pages:number; error?:string; categories?:string[]; year?:number|null};
+export type ArchiveDoc = {ocrEnabled?:boolean;id:string; title:string; description:string; status:'draft'|'published'; ocr:'queued'|'processing'|'ready'|'failed'; created:string; pages:number; error?:string; categories?:string[]; year?:number|null};
 export type PublicDoc = Pick<ArchiveDoc,'id'|'title'|'description'|'created'|'pages'|'categories'|'year'> & {url:string;matches:{page:number;snippet:string}[]};
 
 export type Role="super_admin"|"admin"|"moderator"|"blogger"|"user";
