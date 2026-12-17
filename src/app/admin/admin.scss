@@ -41,3 +41,21 @@
 @media(max-width:650px){.builder-workspace{display:block;}.builder-palette{border-right:0;display:flex;flex-wrap:wrap;gap:5px;}.builder-palette h3,.builder-palette p{width:100%;margin:0;}.builder-palette button{width:auto;margin:0;}.builder-stage{padding:8px;}}
 
 .cms-main label.cms-ocr-toggle{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:6px}.cms-ocr-toggle input{appearance:none;flex:none;width:48px;height:26px;border:1px solid #777;border-radius:20px;background:#777;position:relative;cursor:pointer}.cms-ocr-toggle input:checked{background:#26854a;border-color:#26854a}.cms-ocr-toggle input:before{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;background:white;border-radius:50%;transition:transform .15s}.cms-ocr-toggle input:checked:before{transform:translateX(22px)}.cms-ocr-toggle input:focus-visible{outline:3px solid var(--fairview-primary);outline-offset:3px}.cms-ocr-toggle small{display:block;font-weight:400;margin-top:4px}
+
+/* Compact archive management and native accessible modal. */
+.cms-archive-heading,.cms-archive-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.cms-archive-heading h2,.cms-archive-heading h3{margin:0}
+.cms-archive-filters{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.cms-archive-table{min-width:720px;font-size:.9rem}
+.cms-main .cms-archive-table td,.cms-main .cms-archive-table th{padding:10px;vertical-align:middle}
+.cms-archive-table th{background:#f5f2ef;white-space:nowrap}
+.cms-archive-table td:first-child{width:34%}
+.cms-archive-table td small{margin-top:5px}
+.cms-archive-table .cms-row{gap:6px}
+.cms-archive-table .cms-archive-error{color:#a12323}
+.cms-archive-pagination{justify-content:flex-end;margin:16px 0}
+.cms-archive-dialog{position:fixed;inset:0;margin:auto;width:min(680px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #c9c3bd;border-radius:10px;padding:24px;background:white;color:#222;box-shadow:0 20px 70px #0004}
+.cms-archive-dialog::backdrop{background:#17141199}
+.cms-archive-dialog-actions{display:flex;gap:10px;justify-content:flex-end;position:sticky;bottom:-24px;background:white;padding:14px 0;border-top:1px solid var(--line);margin-top:16px}
+@media(max-width:850px){.cms-archive-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cms-archive-filters{grid-template-columns:1fr}.cms-archive-dialog{padding:16px}.cms-archive-dialog-actions{bottom:-16px}}

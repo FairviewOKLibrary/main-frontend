@@ -44,3 +44,6 @@ Default limits: 500 MiB, 50,000 pages. Set PDF_MAX_MB on both services and PDF_M
 
 ### v2.4: Per-upload OCR toggle
 OCR defaults to on for each upload. Off skips OCRmyPDF, indexes embedded text and permits image-only PDFs. The original PDF is retained and served through a hard link under the existing reader filename. Existing documents are unchanged. Deploy backend first with DB_MIGRATE_ON_START=true to add ocrEnabled.
+
+### v2.5 archive admin
+Compact searchable document table, category/status filters, sorting, 20-item pagination, collapsible upload form and modal editing. Uses unchanged v2.4 backend.
