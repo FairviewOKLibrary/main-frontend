@@ -82,3 +82,11 @@
 .cms-main .staff-social-editor-row label{margin-bottom:0}
 .cms-staff-settings{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
 @media(max-width:720px){.cms-staff-settings,.staff-social-editor-row{grid-template-columns:1fr}.cms-staff-photo-picker{grid-template-columns:1fr}}
+
+/* Navigation management editor */
+.cms-navigation-url{overflow-wrap:anywhere;max-width:540px}
+.cms-overlay{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:1050;display:grid;place-items:center;padding:20px}
+.cms-nav-dialog{width:min(560px,100%);max-height:90vh;overflow:auto;background:#fff;padding:26px;border-radius:8px;box-shadow:0 12px 65px #0005}
+.cms-nav-dialog h2{margin:0 0 18px}
+.cms-nav-dialog .cms-check{margin:12px 0}
+@media(max-width:640px){.cms-nav-dialog{padding:16px}}

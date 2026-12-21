@@ -3,22 +3,30 @@ import logo from '../assets/fairview-logo.webp';
 import { published } from '../lib/cms';
 import { entryUrl } from '../lib/cms-types';
 import { catalogUrl, raceResultsHref } from '../lib/links';
+import { libraryGet } from '../lib/library-api';
+import type {NavigationLink} from '../lib/cms-types';
 
 export default async function Navigation() {
   const pages = (await published('page').catch(()=>[])).filter(e => e.nav);
-  const links = [
-    { href: '/', label: 'Home' },
-    { href: 'https://obits.fairviewoklibrary.org', label: 'Obituaries' },
-    { href: raceResultsHref(), label: 'Race Results' },
-    { href: '/blog', label: 'News & Updates' },
-    { href: '/meet-the-staff', label: 'Meet the Staff' },
-    { href: '/digital-archive', label: 'Digital Archive' },
-    { href: '/local-information', label: 'Local Information' },
-    ...pages.map(e => ({ href: entryUrl(e), label: e.title })),
-    { href: catalogUrl, label: 'Catalog ↗' },
+  const defaults:Pick<NavigationLink,'href'|'label'|'newTab'>[] = [
+    { href: '/', label: 'Home', newTab: false },
+    { href: 'https://obits.fairviewoklibrary.org', label: 'Obituaries', newTab: true },
+    { href: raceResultsHref(), label: 'Race Results', newTab: true },
+    { href: '/blog', label: 'News & Updates', newTab: false },
+    { href: '/meet-the-staff', label: 'Meet the Staff', newTab: false },
+    { href: '/digital-archive', label: 'Digital Archive', newTab: false },
+    { href: '/local-information', label: 'Local Information', newTab: false },
+    { href: catalogUrl, label: 'Catalog', newTab: true },
   ];
-  const renderLinks = () => links.map(({ href, label }, index) => (
-    <a key={`${href}-${index}`} href={href}>{label}</a>
+  // Fall back to the existing menu only if the backend cannot be reached.
+  const managed = await libraryGet<NavigationLink[]>('/api/library/navigation').catch(()=>defaults);
+  const safe = (href:string) => /^\/(?![\/\\])[^\\\s]*$/.test(href) || (()=>{try{const url=new URL(href);return url.protocol==='https:'&&!url.username&&!url.password;}catch{return false;}})();
+  const links = managed.filter(link=>safe(link.href)).map(link=>({href:link.href,label:link.label,newTab:link.newTab}));
+  // Preserve page-editor navigation behavior without duplicating manually added menu entries.
+  const existing = new Set(links.map(link=>link.href));
+  for(const page of pages){const href=entryUrl(page);if(!existing.has(href)){links.push({href,label:page.title,newTab:false});existing.add(href);}}
+  const renderLinks = () => links.map(({ href, label, newTab }, index) => (
+    <a key={`${href}-${index}`} href={href} {...(newTab?{target:'_blank',rel:'noopener noreferrer'}:{})}>{label}</a>
   ));
   return (
     <header className="site-header">

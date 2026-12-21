@@ -154,3 +154,8 @@
 .my-staff-profile .staff-social-editor-row button,.my-staff-profile .staff-social-editor>button{border:1px solid #c4b6ad;background:white;border-radius:4px;padding:10px;cursor:pointer}
 .my-staff-profile .staff-social-editor-row button:hover,.my-staff-profile .staff-social-editor>button:hover{background:#fbe7da}
 @media(max-width:720px){.my-staff-profile{padding:18px}.my-staff-profile .staff-social-editor-row{grid-template-columns:1fr}}
+
+/* Patron login is separate from staff CMS authentication. */
+.patron-signin{background:var(--soft);border-left:4px solid var(--fairview-primary);padding:clamp(18px,3vw,28px);margin:24px 0 36px;border-radius:6px}
+.patron-signin h2{margin:8px 0 12px}
+.patron-signin .account-form{margin:18px 0}

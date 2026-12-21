@@ -1,4 +1,20 @@
-# v2.7 — Staff directory, individual profiles, and fax contact (latest)
+# v2.8 — Navigation editor, customizable roles, Apollo SIP2 sign-in and Libki dashboard link
+
+Deploy alongside the **v2.8 backend**, backend first, with `DB_MIGRATE_ON_START=true`. Keep all existing frontend variables, backend MySQL SSL settings and persistent storage. This ZIP contains the full previous v2.7 frontend.
+
+- **Admin → Navigation:** edit the main menu's links and labels, add internal (`/events`) or external HTTPS links, reorder them, hide/show them, choose new-tab behavior and remove menu links without deleting content. The saved menu is visible site-wide on desktop and mobile. A backend outage triggers a fallback to the original menu; a deliberately empty saved menu remains empty.
+- **Admin → Roles & permissions:** Super Admins create custom permission sets. Admin → Accounts assigns custom roles to website accounts. Existing staff roles remain; built-in Admins also have `navigation.manage`. Library-card accounts have no CMS grants.
+- **Account page:** includes optional Apollo SIP2 patron card + PIN sign-in. It remains disabled until backend SIP2 configuration is enabled and successfully tested. Patron sessions are separate from staff account sessions.
+- **Admin → Libki computers:** links to the verified HTTPS staff dashboard if `LIBKI_STAFF_URL` is configured on the backend. This release **does not** directly kick users off Libki from the website. Remote logout must still be performed in Libki until its administrative API and permissions can be safely integrated.
+- Existing staff pages, fax number, footer, PDF viewer, OCR toggle, 500 MiB PDF upload and chunked upload implementation remain.
+
+For a published custom page, either enable “Show in public navigation” in Pages (auto-adds it at the end) **or** add its URL in Navigation to control exact position. Avoid adding the same URL under two different labels.
+
+After deployment, verify Admin → Navigation, link persistence after redeploy, mobile navigation, role assignments, `/account` patron sign-in state, and Libki staff URL. `node --test tests/*.cjs` covers dependency-free frontend checks. Real browser behavior, Next.js production build and the external SIP2/Libki integrations were not validated in the authoring environment.
+
+---
+
+# v2.7 — Staff directory, individual profiles, and fax contact (previous release)
 
 Deploy this complete frontend with **backend v2.7**. Deploy the backend first so the new staff API and fields exist before switching the frontend.
 

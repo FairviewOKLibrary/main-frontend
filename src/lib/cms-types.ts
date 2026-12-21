@@ -12,5 +12,9 @@ export type ArchiveDoc = {ocrEnabled?:boolean;id:string; title:string; descripti
 export type PublicDoc = Pick<ArchiveDoc,'id'|'title'|'description'|'created'|'pages'|'categories'|'year'> & {url:string;matches:{page:number;snippet:string}[]};
 
 export type Role="super_admin"|"admin"|"moderator"|"blogger"|"user";
-export type Account={id:string;username:string;name:string;role:Role;active:boolean};
+export type Account={id:string;username:string;name:string;role:Role;active:boolean;customRoleId?:string|null;permissions?:string[];roleLabel?:string};
 export type Category={id:string;name:string};
+
+export type PermissionRole={id:string;name:string;description:string;permissions:string[]};
+
+export type NavigationLink={id:string;label:string;href:string;position:number;visible:boolean;newTab:boolean};
