@@ -1,3 +1,19 @@
+# v2.7 — Staff directory, individual profiles, and fax contact (latest)
+
+Deploy this complete frontend with **backend v2.7**. Deploy the backend first so the new staff API and fields exist before switching the frontend.
+
+- Footer on all public pages shows **Fax: (580) 209-4696** in addition to the existing phone, address, and Google Maps link.
+- `/meet-the-staff` now displays only the staff photo, name, and job title in clickable directory cards. Full biographies are shown on `/meet-the-staff/{staff-id}` pages, with optional favorite book, interests, and external social/website links. The existing published staff profiles and photos are retained.
+- Admin → Staff profiles now provides compact cards and a popup editor for photos, names, roles, biographies, favorite books, interests, social links, display order, draft/published status, and an optional linked account. Social links accept a short label and HTTPS URL (max 8).
+- When an admin links a staff profile to an **existing active website account**, that user can sign in at `/account` and edit their own public biography, favorite book, interests, and social links. The linked staff member cannot modify someone else's profile or change their own name, position, photograph, publication status, or account assignment. These are admin-only fields.
+- Draft profiles are never exposed via the public staff directory or profile API. Public staff responses omit linked account IDs.
+- The homepage staff widget also links to individual pages instead of displaying full biographies.
+- No new frontend dependencies or environment variables. All existing PDF archive improvements, existing CMS content, and design resources are retained.
+
+After deploying, verify `/meet-the-staff`, click an existing staff profile, check fax number in the footer, edit a staff profile from `/admin`, and test sign-in as a linked staff account via `/account`. For production, use `npm ci && npm run build`. A complete build was not possible in the authoring environment because npm package archives were not available offline; the bundled TS/TSX files passed syntax parsing and the dependency-free frontend tests passed.
+
+---
+
 # Upgrade 2.2 — accounts, new logo and digital archive reader
 
 Deploy with the matching `fairview_library_backend_v2_2.zip` (backend first). Preserve the existing server-side `LIBRARY_API_URL`, `LIBRARY_API_KEY`, obituary variables and all existing content. The frontend has no persistent CMS volume; the backend retains `/app/cms-data`.

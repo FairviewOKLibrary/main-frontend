@@ -2,7 +2,7 @@
 import {useEffect,useId,useState} from 'react';
 import {widgetLabels,type Widget,imageUrl} from '../lib/builder';
 import {catalogUrl,defaultObitsUrl,raceResultsUrl} from '../lib/links';
-import {entryUrl,type Staff,type Entry} from '../lib/cms-types';
+import {entryUrl,staffUrl,type Staff,type Entry} from '../lib/cms-types';
 type Feed={fetchedAt:string;stale:boolean};
 type Weather=Feed&{periods:{name:string;temperature:number;temperatureUnit:string;shortForecast:string}[]};
 type Alerts=Feed&{alerts:{id:string;event:string;headline:string;instruction:string;expires:string;ends?:string}[]};
@@ -31,7 +31,7 @@ export default function LibraryWidget({widget,title,preview=false,obituaryOrigin
   }else if(widget==='quakes'){
     const d=current.data as Quakes;content=<>{stamp(d)}{d.events?.length?<ul>{d.events.slice(0,8).map(e=><li key={e.id}>M {e.magnitude} · {e.place} · {new Date(e.time).toLocaleString('en-US',{timeZone:'America/Chicago'})} Central</li>)}</ul>:<p>No matching events returned.</p>}</>;
   }else if(widget==='staff'){
-    const d=current.data as Staff[];content=Array.isArray(d)&&d.length?<div className="builder-widget-grid">{d.map(s=><article key={s.id}>{imageUrl(s.photo)&&<img src={s.photo} alt={s.name} loading="lazy"/>}<h3>{s.name}</h3><strong>{s.role}</strong><p>{s.bio}</p></article>)}</div>:<p>Staff profiles are coming soon.</p>;
+    const d=current.data as Staff[];content=Array.isArray(d)&&d.length?<div className="builder-widget-grid">{d.map(s=><article key={s.id}>{imageUrl(s.photo)&&<img src={s.photo} alt={s.name} loading="lazy"/>}<h3><a href={staffUrl(s)}>{s.name}</a></h3><strong>{s.role}</strong><p><a className="text-link" href={staffUrl(s)}>View profile →</a></p></article>)}</div>:<p>Staff profiles are coming soon.</p>;
   }else if(widget==='news'){
     const d=current.data as Entry[];content=Array.isArray(d)&&d.length?<div className="builder-widget-grid">{d.slice(0,3).map(e=><article key={e.id}><h3><a href={entryUrl(e)}>{e.title}</a></h3><p>{e.summary}</p></article>)}</div>:<p>No published news yet.</p>;
   }else{

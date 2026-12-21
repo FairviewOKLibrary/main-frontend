@@ -13,6 +13,7 @@ export default function Footer() {
           </a>
         </address>
         <p>Phone: <a href="tel:+15802272190">580-227-2190</a></p>
+        <p>Fax: (580) 209-4696</p>
       </div>
       <div className="footer-links">
         <a href={catalogUrl}>Library catalog</a>

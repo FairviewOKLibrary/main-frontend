@@ -112,3 +112,45 @@
 .site-footer .footer-contact a:hover,.site-footer .footer-contact a:focus-visible { color:#ffb184; }
 .site-footer .footer-links { justify-content:flex-end; }
 @media(max-width:720px){.site-footer .footer-links{justify-content:flex-start}}
+
+/* Meet the staff directory and individual profile pages */
+.staff-directory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:24px;margin-top:32px}
+.staff-directory-card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 25px #21160f0a;transition:transform .2s,box-shadow .2s}
+.staff-directory-card:hover,.staff-directory-card:focus-within{transform:translateY(-3px);box-shadow:0 14px 30px #21160f18}
+.staff-directory-link{display:block;height:100%;text-decoration:none}
+.staff-directory-link img,.staff-directory-link .staff-avatar-placeholder{display:block;width:100%;height:285px;object-fit:cover;object-position:center 22%;background:#fff1e4}
+.staff-avatar-placeholder{display:grid!important;place-items:center;font-size:5rem;font-weight:800;color:#9c421e;background:#fff1e4}
+.staff-directory-content{padding:22px 22px 24px;border-top:4px solid var(--fairview-primary)}
+.staff-directory-content h2{font-size:1.5rem;margin:0 0 8px}
+.staff-directory-content p{color:var(--muted);font-weight:700;margin:0 0 16px}
+.staff-more,.staff-back-link{color:var(--accent);font-weight:700}
+.staff-directory-link:hover .staff-more,.staff-directory-link:focus-visible .staff-more{text-decoration:underline}
+.staff-back-link{display:inline-block;margin-bottom:28px;text-underline-offset:4px}
+.staff-profile-header{display:grid;grid-template-columns:minmax(230px,350px) minmax(0,1fr);gap:clamp(24px,5vw,65px);align-items:center;margin:0 0 44px}
+.staff-profile-photo{aspect-ratio:4/5;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:#fff1e4}
+.staff-profile-photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.staff-profile-photo .staff-avatar-placeholder{height:100%}
+.staff-profile-overview h1{margin:4px 0 10px}
+.staff-profile-role{font-size:clamp(1.2rem,2vw,1.5rem);color:var(--muted);font-weight:700;margin-bottom:25px}
+.staff-social-links{display:flex;flex-wrap:wrap;gap:10px}
+.staff-social-links a{display:inline-flex;align-items:center;min-height:42px;border:1px solid #edc5a9;background:#fff6ef;color:#81300a;border-radius:6px;padding:8px 14px;font-weight:700;text-decoration:none}
+.staff-social-links a:hover,.staff-social-links a:focus-visible{background:#fce8d8}
+.staff-profile-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:48px;margin-bottom:42px}
+.staff-profile-main h2,.staff-profile-details h2{font-size:1.65rem}
+.staff-profile-main .staff-bio{white-space:pre-line;line-height:1.8;font-size:1.06rem}
+.staff-profile-details{padding:25px;background:var(--soft);border-left:4px solid var(--fairview-primary);border-radius:8px;align-self:start}
+.staff-profile-details h3{font-size:1rem;margin:22px 0 8px}
+.staff-profile-details p{margin:0;white-space:pre-line}
+@media(max-width:720px){.staff-profile-header,.staff-profile-body{grid-template-columns:1fr;gap:24px}.staff-profile-photo{max-width:360px}.staff-directory-link img,.staff-directory-link .staff-avatar-placeholder{height:260px}}
+
+/* Staff self-service editor inside My Account */
+.my-staff-profile{max-width:850px;padding:28px;background:#fffaf5;border:1px solid #f1d9c6;border-top:4px solid var(--fairview-primary);border-radius:9px;margin:32px 0 42px}
+.my-staff-heading{display:flex;justify-content:space-between;align-items:start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.my-staff-heading h2{margin:4px 0 10px}
+.my-staff-profile label{display:block;font-weight:700;margin:12px 0}
+.my-staff-profile label input,.my-staff-profile textarea{display:block;width:100%;max-width:100%;padding:10px;border:1px solid #d5c8bd;border-radius:5px;font-weight:400;margin-top:6px}
+.my-staff-profile .staff-social-editor-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:10px;align-items:end}
+.my-staff-profile .staff-social-editor-row label{margin:0}
+.my-staff-profile .staff-social-editor-row button,.my-staff-profile .staff-social-editor>button{border:1px solid #c4b6ad;background:white;border-radius:4px;padding:10px;cursor:pointer}
+.my-staff-profile .staff-social-editor-row button:hover,.my-staff-profile .staff-social-editor>button:hover{background:#fbe7da}
+@media(max-width:720px){.my-staff-profile{padding:18px}.my-staff-profile .staff-social-editor-row{grid-template-columns:1fr}}

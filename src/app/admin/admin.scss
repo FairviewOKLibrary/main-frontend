@@ -59,3 +59,26 @@
 .cms-archive-dialog-actions{display:flex;gap:10px;justify-content:flex-end;position:sticky;bottom:-24px;background:white;padding:14px 0;border-top:1px solid var(--line);margin-top:16px}
 @media(max-width:850px){.cms-archive-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.cms-archive-filters{grid-template-columns:1fr}.cms-archive-dialog{padding:16px}.cms-archive-dialog-actions{bottom:-16px}}
+
+/* Staff profiles */
+.cms-staff-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+.cms-staff-card{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:white}
+.cms-staff-card>img,.cms-staff-placeholder{width:100%;height:205px;object-fit:cover;object-position:center 22%;background:#fff0e5;display:block}
+.cms-staff-placeholder{display:grid;place-items:center;font-size:3rem;color:#a83a00;font-weight:800}
+.cms-staff-card-content{padding:16px;display:grid;gap:6px}
+.cms-staff-card-content strong{font-size:1.15rem}
+.cms-staff-card-content p{color:var(--muted);margin:0}
+.cms-staff-card-content .cms-status{justify-self:start}
+.cms-staff-card-content .cms-row{margin-top:10px}
+.cms-staff-dialog{width:min(780px,calc(100vw - 32px))}
+.cms-staff-dialog h2{font-size:1.5rem;margin:0}
+.cms-staff-photo-picker{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}
+.cms-staff-photo-picker img{width:130px;height:170px;object-fit:cover;border-radius:7px}
+.cms-staff-photo-picker small,.staff-field-hint{display:block;color:var(--muted);font-size:.84rem;font-weight:400;margin:4px 0 8px}
+.staff-editor-fields{border-top:1px solid var(--line);padding-top:18px}
+.staff-social-editor{padding:16px;border:1px solid var(--line);border-radius:7px;margin-bottom:20px}
+.staff-social-editor legend{font-weight:700;padding:0 6px}
+.staff-social-editor-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:10px;align-items:end;border-bottom:1px solid var(--line);margin:0 0 12px;padding-bottom:12px}
+.cms-main .staff-social-editor-row label{margin-bottom:0}
+.cms-staff-settings{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:720px){.cms-staff-settings,.staff-social-editor-row{grid-template-columns:1fr}.cms-staff-photo-picker{grid-template-columns:1fr}}
