@@ -1,3 +1,17 @@
+# v2.9 — Staff profile URLs, review workflow, centered directory, favicon and clean sign-in
+
+Deploy the complete **v2.9 backend first**, then the matching **v2.9 frontend**. This is based on v2.8 and includes all previous library features. Back up the MySQL database and the backend `/app/cms-data` volume before deploying. Leave `DB_MIGRATE_ON_START=true` to apply the new additive staff migration.
+
+- **Readable profile URLs:** Published staff profiles now use stable names such as `/meet-the-staff/tate-fowble` instead of UUIDs. Existing UUID URLs remain valid and permanently redirect to the name-based profile. Initial slugs are created from existing staff names; duplicates receive numeric suffixes. A Super Admin can edit a URL slug in Admin → Staff profiles. Changing a display name alone will not silently change the URL.
+- **Centered Meet the Staff directory:** Responsive cards use centered wrapping, including a final row containing one or two staff members, rather than leaving them stuck to the left.
+- **Staff-managed bios:** Every staff member with a linked website account can edit their bio, favorite book, interests, and HTTPS social links in `/account` → **My staff profile**. Staff changes are saved as a **pending submission**, not published immediately. A Super Admin reviews them in Admin → Staff profiles → Edit profile and can **Approve & publish** or **Reject**. The existing public biography stays visible until approval. Profile name, job title, photo, URL, account link and visibility stay admin-managed. The staff member must be linked to an existing website account under Admin → Staff profiles → Edit profile.
+- **New Fairview favicon:** `public/favicon.ico`, `public/icon.png` and `public/apple-touch-icon.png` are generated from the library's supplied logo (building portrait in orange circle). The metadata now references `/favicon.ico`, not the old nested `/public/favicon.ico` URL. Browsers may need a hard refresh or cache clearing to pick up the updated tab icon.
+- **Cleaner login:** If Apollo SIP2 is not enabled, the `/account` page hides the library-card sign-in section and **does not display** the old 'sign-in will be available' placeholder. Website accounts still work; the actual SIP2 card login appears when it is enabled.
+
+After deploying, test a current staff member's name URL and old UUID URL, sign in as that staff member to submit an edit, and sign in as Super Admin to approve it. Make sure the pending changes aren't public before approval. Verify the centered staff directory on desktop/mobile and the favicon in a private browser window. Run `node --test tests/*.cjs` and `npm run build` in your staging deployment; a full Next.js production build and live MySQL migration have not been run in this authoring environment.
+
+---
+
 # v2.8 — Navigation editor, customizable roles, Apollo SIP2 sign-in and Libki dashboard link
 
 Deploy alongside the **v2.8 backend**, backend first, with `DB_MIGRATE_ON_START=true`. Keep all existing frontend variables, backend MySQL SSL settings and persistent storage. This ZIP contains the full previous v2.7 frontend.

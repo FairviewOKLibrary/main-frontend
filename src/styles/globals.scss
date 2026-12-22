@@ -114,8 +114,9 @@
 @media(max-width:720px){.site-footer .footer-links{justify-content:flex-start}}
 
 /* Meet the staff directory and individual profile pages */
-.staff-directory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:24px;margin-top:32px}
-.staff-directory-card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 25px #21160f0a;transition:transform .2s,box-shadow .2s}
+/* Center every staff row, including an incomplete final row. */
+.staff-directory-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin:32px auto 0;max-width:1200px}
+.staff-directory-card{flex:0 1 310px;min-width:0;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 25px #21160f0a;transition:transform .2s,box-shadow .2s}
 .staff-directory-card:hover,.staff-directory-card:focus-within{transform:translateY(-3px);box-shadow:0 14px 30px #21160f18}
 .staff-directory-link{display:block;height:100%;text-decoration:none}
 .staff-directory-link img,.staff-directory-link .staff-avatar-placeholder{display:block;width:100%;height:285px;object-fit:cover;object-position:center 22%;background:#fff1e4}
@@ -159,3 +160,11 @@
 .patron-signin{background:var(--soft);border-left:4px solid var(--fairview-primary);padding:clamp(18px,3vw,28px);margin:24px 0 36px;border-radius:6px}
 .patron-signin h2{margin:8px 0 12px}
 .patron-signin .account-form{margin:18px 0}
+
+/* Staff-submitted biography changes are staged until a reviewer approves them. */
+.cms-pending-profile{padding:16px;border:1px solid #edc5a9;border-left:4px solid var(--fairview-primary);background:#fff6ef;border-radius:6px;margin-top:20px}
+.cms-pending-profile h3{font-size:1.1rem;margin:0 0 10px}
+.cms-pending-profile dt{font-weight:700;margin-top:10px}
+.cms-pending-profile dd{margin:4px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cms-pending-profile .cms-row{margin-top:18px}
+.my-staff-review-note{padding:12px 16px;border-left:4px solid var(--fairview-primary);background:#fff1e4;margin:14px 0;line-height:1.5}

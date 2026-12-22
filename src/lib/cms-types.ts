@@ -6,8 +6,9 @@ export type Store = { entries: Entry[]; media: Media[]; staff?: Staff[]; documen
 export const entryUrl = (e: Entry) => e.kind === 'post' ? `/blog/${e.slug}` : e.slug === 'home' ? '/' : `/${e.slug}`;
 export function safeLink(value: string) { return /^\/(?![\\/])[^\\\s]*$/.test(value) || /^https?:\/\/[^\s\\]+$/i.test(value); }
 export type StaffSocialLink = {label:string;url:string};
-export type Staff = {id:string; name:string; role:string; bio:string; photo:string; order:number; status:'draft'|'published';favoriteBook?:string;interests?:string;socialLinks?:StaffSocialLink[];accountId?:string|null};
-export const staffUrl=(profile:Pick<Staff,'id'>)=>`/meet-the-staff/${profile.id}`;
+export type StaffPendingChanges={bio:string;favoriteBook:string;interests:string;socialLinks:StaffSocialLink[];submissionId:string;submittedAt:string};
+export type Staff = {id:string; slug?:string; pendingChanges?:StaffPendingChanges|null; name:string; role:string; bio:string; photo:string; order:number; status:'draft'|'published';favoriteBook?:string;interests?:string;socialLinks?:StaffSocialLink[];accountId?:string|null};
+export const staffUrl=(profile:Pick<Staff,'id'|'slug'>)=>`/meet-the-staff/${profile.slug||profile.id}`;
 export type ArchiveDoc = {ocrEnabled?:boolean;id:string; title:string; description:string; status:'draft'|'published'; ocr:'queued'|'processing'|'ready'|'failed'; created:string; pages:number; error?:string; categories?:string[]; year?:number|null};
 export type PublicDoc = Pick<ArchiveDoc,'id'|'title'|'description'|'created'|'pages'|'categories'|'year'> & {url:string;matches:{page:number;snippet:string}[]};
 

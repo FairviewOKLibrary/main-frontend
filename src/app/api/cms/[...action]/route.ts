@@ -2,7 +2,7 @@ import {proxyLibrary} from '../../../../lib/library-api';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
 type Ctx={params:Promise<{action:string[]}>};
-const allowed=new Set(['login','logout','save','delete','media','delete-media','staff/save','staff/delete','staff/mine','documents/upload','documents/save','documents/delete','accounts/save','roles/save','roles/delete','navigation/save','navigation/delete','navigation/reorder','password']);
+const allowed=new Set(['login','logout','save','delete','media','delete-media','staff/save','staff/delete','staff/mine','staff/approve','staff/reject','documents/upload','documents/save','documents/delete','accounts/save','roles/save','roles/delete','navigation/save','navigation/delete','navigation/reorder','password']);
 const sessionPath=/^documents\/uploads\/[a-f0-9-]{36}$/;
 const chunkPath=/^documents\/uploads\/[a-f0-9-]{36}\/chunks\/(0|[1-9]\d*)$/;
 const completePath=/^documents\/uploads\/[a-f0-9-]{36}\/complete$/;

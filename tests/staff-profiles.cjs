@@ -21,3 +21,23 @@ test('staff self-service and public profile routes are allowlisted',()=>{
   assert.match(read('app/api/library/[...path]/route.ts'),/staff\\\//);
   assert.match(read('app/(main)/account/page.tsx'),/MyStaffProfile/);
 });
+
+test('staff directory centers every row and uses name-based profile URLs',()=>{
+  const css=read('styles/globals.scss');
+  assert.match(css,/\.staff-directory-grid\{display:flex;flex-wrap:wrap;justify-content:center;/);
+  const detail=read('app/(main)/meet-the-staff/[id]/page.tsx');
+  assert.match(detail,/permanentRedirect\(staffUrl\(person\)\)/);
+  assert.match(read('lib/cms-types.ts'),/profile\.slug\|\|profile\.id/);
+});
+test('disabled SIP2 hides patron sign-in placeholder on the account page',()=>{
+  const signIn=read('app/(main)/account/PatronSignIn.tsx');
+  assert.doesNotMatch(signIn,/Library-card sign-in will be available/);
+  assert.match(signIn,/!enabled&&!patron/);
+});
+test('library logo favicon is configured for desktop and mobile',()=>{
+  assert.match(read('app/layout.tsx'),/\/favicon\.ico/);
+  assert.match(read('app/layout.tsx'),/\/apple-touch-icon\.png/);
+  for(const name of ['favicon.ico','icon.png','apple-touch-icon.png']) {
+    assert.ok(fs.statSync(path.join(root,'../public',name)).size>1000);
+  }
+});

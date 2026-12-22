@@ -12,7 +12,7 @@ const Head = () => {
         <head>
             <title>Fairview City Library</title>
             
-            <link rel="icon" type="image/x-icon" href="/public/favicon.ico"></link>
+            <link rel="icon" type="image/x-icon" href="/favicon.ico"></link>
         </head>
     )
 }

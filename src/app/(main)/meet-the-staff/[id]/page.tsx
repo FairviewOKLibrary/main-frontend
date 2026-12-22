@@ -1,12 +1,12 @@
 import Link from 'next/link';
-import {notFound} from 'next/navigation';
+import {notFound,permanentRedirect} from 'next/navigation';
 import type {Metadata} from 'next';
 import {libraryGet} from '../../../../lib/library-api';
-import type {Staff} from '../../../../lib/cms-types';
+import {staffUrl,type Staff} from '../../../../lib/cms-types';
 
 type Props={params:Promise<{id:string}>};
 async function findStaff(id:string){
-  if(!/^[a-f0-9-]{36}$/.test(id))return null;
+  if(!/^(?:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}|[a-z0-9]+(?:-[a-z0-9]+)*)$/.test(id)||id.length>110)return null;
   return libraryGet<Staff>('/api/library/staff/'+id).catch(()=>null);
 }
 export async function generateMetadata({params}:Props):Promise<Metadata>{
@@ -14,8 +14,11 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   return {title:person?`${person.name} — ${person.role}`:'Staff profile',description:person?`Meet ${person.name} of Fairview City Library.`:undefined};
 }
 export default async function StaffProfilePage({params}:Props){
-  const person=await findStaff((await params).id);
+  const requested=(await params).id;
+  const person=await findStaff(requested);
   if(!person)notFound();
+  // Permanent redirect keeps old bookmarked UUID links working while exposing the readable URL.
+  if(person.slug&&requested!==person.slug)permanentRedirect(staffUrl(person));
   return <main id="main" className="wrap article staff-profile">
     <Link className="staff-back-link" href="/meet-the-staff">← All staff members</Link>
     <div className="staff-profile-header">
